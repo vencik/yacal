@@ -23,7 +23,11 @@ mypy:
 check: mypy lint test
 
 build:
+	rm -rf dist
 	uv build
+
+publish: build
+	twine upload dist/*
 
 clean:
 	rm -rf .mypy_cache .pytest_cache dist .venv
