@@ -67,8 +67,8 @@ class Yacal:
                 result = op.calculate(*operands)
                 self._push(result)
 
-            else:
-                ValueError(f"Unexpected item in postfix notation: {op}")
+            else:  # noting else is expectable
+                raise RuntimeError(f"Logic error: Unexpected item: {op}")
 
         if len(self.stack) != 1:
             raise Yacal.EvaluationError(

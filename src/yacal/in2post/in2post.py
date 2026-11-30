@@ -198,6 +198,9 @@ class In2Post:
             elif isinstance(op, Operator):  # resolve operator priority
                 yield from self._handle_operator(op)
 
+            else:  # nothing else should appear
+                raise RuntimeError(f"Logic error: unexpected object: {op}")
+
         yield from self._flush()
 
     @staticmethod
