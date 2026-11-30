@@ -1,0 +1,21 @@
+# python
+*.pyc
+__pycache__/
+*.egg-info
+dist/
+
+# tests
+.pytest_cache
+src/tests/coverage.xml
+src/tests/results.xml
+src/tests/mypy.xml
+.coverage*
+
+# mypy
+.mypy_cache
+
+# ruff
+.ruff_cache
+
+# environment
+.venv/

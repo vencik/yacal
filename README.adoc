@@ -1,0 +1,12 @@
+Yet Another CALculator
+======================
+
+This is a small example project, implementing the well-know Dijkstra's
+Shunting-yard algorithm to transform infix expression notation into postfix
+notation and subsequently evaluate it using a simple push-down automaton.
+
+
+Author
+------
+
+Václav Krpec <vencik@razdva.cz>
