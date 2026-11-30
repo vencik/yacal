@@ -129,20 +129,17 @@ class In2Post:
             return
 
         # Closing parenthesis, pop all operators from stack till matching reached
-        match_found = False
         while self.stack:
             op = self._pop()
-            match_found = isinstance(op, In2Post.Parenthesis)
-            if match_found:  # matching opening parenthesis found, done
-                break
+            if isinstance(op, In2Post.Parenthesis):  # matching opening parenthesis found, done
+                return
 
-            yield op  # type: ignore
+            yield op
 
-        if not match_found:  # matching opening parenthesis wasn't found
-            raise In2Post.FormalError(
-                f"opening parentheses not found for {parenthesis.symbol.begin}",
-                self.input.at(),
-            )
+        raise In2Post.FormalError(
+            f"opening parentheses not found for {parenthesis.symbol.begin}",
+            self.input.at(),
+        )
 
     def _handle_operator(self, op: Operator) -> Iterator[Operator]:
         """
