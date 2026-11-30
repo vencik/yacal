@@ -137,7 +137,7 @@ class In2Post:
             yield op
 
         raise In2Post.FormalError(
-            f"opening parentheses not found for {parenthesis.symbol.begin}",
+            f"opening parentheses not found for {parenthesis.symbol}",
             self.input.at(),
         )
 
