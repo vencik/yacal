@@ -168,7 +168,7 @@ class In2Post:
             op = self._pop()
             if isinstance(op, In2Post.Parenthesis):  # error unmatched parentheses
                 raise In2Post.FormalError(
-                    f"missing right parentheses at EoF for {op.symbol.begin}",
+                    f"missing right parentheses at EoF for {op.symbol}",
                     self.input.at(),
                 )
 
